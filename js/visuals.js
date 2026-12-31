@@ -546,6 +546,158 @@
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Pythagorean vs Chaldean Comparison Matrix">' + out + '</svg>';
   }
 
+  /* 9. Lo Shu Magic Square 3x3 SVG (4-9-2 / 3-5-7 / 8-1-6) */
+  function renderLoShuGridSVG(lang) {
+    var lo = getD().grid.loShu;
+    if (!lo) return '';
+    var isVi = lang === 'vi';
+    var layout = [
+      [4, 9, 2],
+      [3, 5, 7],
+      [8, 1, 6]
+    ];
+    var colHeaders = isVi
+      ? ['Mộc · Kế hoạch', 'Hỏa · Ý chí ★', 'Thổ · Hành động']
+      : ['Wood · Thought', 'Fire · Will ★', 'Earth · Action'];
+    var rowLabels = isVi
+      ? ['Trí tuệ', 'Cảm xúc', 'Thực tiễn']
+      : ['Mental', 'Emotional', 'Practical'];
+
+    var cellW = 104;
+    var cellH = 84;
+    var gap = 10;
+    var ox = 72;
+    var oy = 36;
+    var W = ox + 3 * cellW + 2 * gap + 18;
+    var H = oy + 3 * cellH + 2 * gap + 30;
+    var svg = '';
+
+    // Highlight Column 0 (4-3-8 Empty Planning Plane) & Column 1 (9-5-1 Complete Willpower Plane)
+    var c0x = ox - 4;
+    var c1x = ox + (cellW + gap) - 4;
+    var colH = 3 * cellH + 2 * gap + 8;
+    svg += '<rect x="' + c0x + '" y="' + (oy - 4) + '" width="' + (cellW + 8) + '" height="' + colH + '" rx="14" fill="var(--accent-terracotta-soft)" stroke="var(--accent-terracotta)" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.55" />';
+    svg += '<rect x="' + c1x + '" y="' + (oy - 4) + '" width="' + (cellW + 8) + '" height="' + colH + '" rx="14" fill="var(--accent-jade-soft)" stroke="var(--accent-jade)" stroke-width="1.5" opacity="0.7" />';
+
+    for (var ch = 0; ch < 3; ch++) {
+      var hx = ox + ch * (cellW + gap) + cellW / 2;
+      svg += '<text x="' + hx + '" y="20" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="' + (ch === 1 ? 'var(--accent-jade)' : (ch === 0 ? 'var(--accent-terracotta)' : 'var(--ink-muted)')) + '">' + colHeaders[ch] + '</text>';
+    }
+    for (var rl = 0; rl < 3; rl++) {
+      var ry = oy + rl * (cellH + gap) + cellH / 2 + 4;
+      svg += '<text x="60" y="' + ry + '" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">' + rowLabels[rl] + '</text>';
+    }
+
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) {
+        var digit = layout[r][c];
+        var item = lo.cells[digit];
+        var val = item ? item.display : '';
+        var empty = !val;
+        var hasStar = val.indexOf('*') !== -1;
+        var x = ox + c * (cellW + gap);
+        var y = oy + r * (cellH + gap);
+
+        var fill = empty ? 'var(--bg-surface-alt)' : 'var(--bg-elevated)';
+        var stroke = c === 1 ? 'var(--accent-jade)' : (empty ? 'var(--border-hairline)' : 'var(--accent-gold)');
+
+        svg += '<rect x="' + x + '" y="' + y + '" width="' + cellW + '" height="' + cellH + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (c === 1 ? '1.6' : '1.1') + '" />';
+        svg += '<text x="' + (x + 10) + '" y="' + (y + 18) + '" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">' + digit + '</text>';
+        if (empty) {
+          svg += '<text x="' + (x + cellW / 2) + '" y="' + (y + 50) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--ink-muted)" opacity="0.55">—</text>';
+        } else {
+          svg += '<text x="' + (x + cellW / 2) + '" y="' + (y + 49) + '" text-anchor="middle" font-family="var(--font-display)" font-size="' + (val.length >= 5 ? '20' : '22') + '" font-weight="700" fill="' + (hasStar ? 'var(--accent-indigo)' : 'var(--ink-primary)') + '">' + val + '</text>';
+        }
+        var note = item ? (isVi ? item.noteVi : item.noteEn) : '';
+        if (note) {
+          svg += '<text x="' + (x + cellW / 2) + '" y="' + (y + 72) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="8.8" fill="' + (hasStar ? 'var(--accent-jade)' : 'var(--ink-muted)') + '">' + note + '</text>';
+        }
+      }
+    }
+
+    svg += '<text x="' + ox + '" y="' + (H - 8) + '" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">' +
+      (isVi ? '* Bao gồm Mulank 2, Bhagyank 5 & Kua 1 · Cột giữa 9–5–1 Đủ · Cột trái 4–3–8 Trống' : '* Includes Mulank 2, Bhagyank 5 & Kua 1 · 9–5–1 Will Complete · 4–3–8 Thought Empty') +
+    '</text>';
+
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Lo Shu Magic Square 3x3">' + svg + '</svg>';
+  }
+
+  /* 10. Eight Mansions Kua 1 Compass Rose SVG */
+  function renderKuaCompassSVG(lang) {
+    var lo = getD().grid.loShu;
+    if (!lo) return '';
+    var isVi = lang === 'vi';
+    var W = 380;
+    var H = 320;
+    var cx = 190;
+    var cy = 160;
+    var rOuter = 116;
+    var rInner = 46;
+
+    // 8 Compass angles in degrees (0 = North top, clockwise)
+    var angleMap = { N: -90, NE: -45, E: 0, SE: 45, S: 90, SW: 135, W: 180, NW: 225 };
+    var svg = '';
+
+    // Subtle outer compass halo
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rOuter + 24) + '" fill="none" stroke="var(--border-hairline)" stroke-dasharray="3 4" />';
+
+    lo.directions.forEach(function (item) {
+      var deg = angleMap[item.code];
+      var a1 = (deg - 22.5) * Math.PI / 180;
+      var a2 = (deg + 22.5) * Math.PI / 180;
+      var aMid = deg * Math.PI / 180;
+
+      var x1o = cx + rOuter * Math.cos(a1);
+      var y1o = cy + rOuter * Math.sin(a1);
+      var x2o = cx + rOuter * Math.cos(a2);
+      var y2o = cy + rOuter * Math.sin(a2);
+      var x2i = cx + rInner * Math.cos(a2);
+      var y2i = cy + rInner * Math.sin(a2);
+      var x1i = cx + rInner * Math.cos(a1);
+      var y1i = cy + rInner * Math.sin(a1);
+
+      var path =
+        'M ' + x1o.toFixed(1) + ' ' + y1o.toFixed(1) +
+        ' A ' + rOuter + ' ' + rOuter + ' 0 0 1 ' + x2o.toFixed(1) + ' ' + y2o.toFixed(1) +
+        ' L ' + x2i.toFixed(1) + ' ' + y2i.toFixed(1) +
+        ' A ' + rInner + ' ' + rInner + ' 0 0 0 ' + x1i.toFixed(1) + ' ' + y1i.toFixed(1) + ' Z';
+
+      var isPrimary = item.auspicious && item.rank === 1;
+      var fill = isPrimary
+        ? 'var(--accent-gold-soft)'
+        : (item.auspicious ? 'var(--accent-jade-soft)' : 'var(--bg-surface-alt)');
+      var stroke = isPrimary
+        ? 'var(--accent-gold)'
+        : (item.auspicious ? 'var(--accent-jade)' : 'var(--border-hairline)');
+
+      svg += '<path d="' + path + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (item.auspicious ? '1.5' : '0.9') + '" />';
+
+      // Label inside wedge
+      var rMid = (rInner + rOuter) * 0.54;
+      var lx = cx + rMid * Math.cos(aMid);
+      var ly = cy + rMid * Math.sin(aMid);
+      svg += '<text x="' + lx.toFixed(1) + '" y="' + (ly - 3).toFixed(1) + '" text-anchor="middle" font-family="var(--font-display)" font-size="12.5" font-weight="700" fill="' + (isPrimary ? 'var(--accent-gold)' : (item.auspicious ? 'var(--accent-jade)' : 'var(--ink-muted)')) + '">' + item.code + (isPrimary ? ' ★' : '') + '</text>';
+      svg += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 10).toFixed(1) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" fill="' + (item.auspicious ? 'var(--ink-secondary)' : 'var(--ink-muted)') + '" opacity="' + (item.auspicious ? '1' : '0.72') + '">' + item.star + '</text>';
+
+      // Outer role tag for auspicious sectors
+      if (item.auspicious) {
+        var rTag = rOuter + 14;
+        var tx = cx + rTag * Math.cos(aMid);
+        var ty = cy + rTag * Math.sin(aMid) + 3;
+        var anchor = Math.cos(aMid) > 0.35 ? 'start' : (Math.cos(aMid) < -0.35 ? 'end' : 'middle');
+        svg += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" font-family="var(--font-mono)" font-size="8.8" font-weight="600" fill="' + (isPrimary ? 'var(--accent-gold)' : 'var(--accent-jade)') + '">' + (isVi ? item.starSubVi : item.starSubEn) + '</text>';
+      }
+    });
+
+    // Center Kua 1 Medallion
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rInner - 2) + '" fill="var(--bg-elevated)" stroke="var(--accent-indigo)" stroke-width="1.8" />';
+    svg += '<text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">KAN ☵</text>';
+    svg += '<text x="' + cx + '" y="' + (cy + 8) + '" text-anchor="middle" font-family="var(--font-display)" font-size="16" font-weight="700" fill="var(--accent-indigo)">KUA 1</text>';
+    svg += '<text x="' + cx + '" y="' + (cy + 23) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" fill="var(--accent-jade)">' + (isVi ? 'Thủy · Đông' : 'Water · East') + '</text>';
+
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Female Kua 1 Eight Mansions Compass Rose">' + svg + '</svg>';
+  }
+
   global.DOSSIER_VISUALS = {
     toneColor: toneColor,
     renderResonanceConnectorSVG: renderResonanceConnectorSVG,
@@ -556,6 +708,8 @@
     renderMasterVoltageSVG: renderMasterVoltageSVG,
     renderLifespanTimelineSVG: renderLifespanTimelineSVG,
     renderTrajectoryChartSVG: renderTrajectoryChartSVG,
-    renderChaldeanComparisonSVG: renderChaldeanComparisonSVG
+    renderChaldeanComparisonSVG: renderChaldeanComparisonSVG,
+    renderLoShuGridSVG: renderLoShuGridSVG,
+    renderKuaCompassSVG: renderKuaCompassSVG
   };
 })(window);

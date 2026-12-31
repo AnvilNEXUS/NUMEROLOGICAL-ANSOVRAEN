@@ -596,6 +596,71 @@
         '<div class="lesson-comp-list">' + lessonsHtml + '</div>' +
       '</div>' +
 
+      (D.deepName.etymology && D.deepName.etymology.length
+        ? '<div class="surface-card" style="margin-top:1.35rem">' +
+            '<div class="surface-card-header">' +
+              '<div>' +
+                '<h3 class="surface-card-title">' + (D.deepName.etymologyHeading ? loc(D.deepName.etymologyHeading) : t('Sino-Vietnamese Etymology & Symbolic Architecture', 'Ngữ Nghĩa Hán-Việt & Biểu Tượng Họ Tên')) + '</h3>' +
+                (D.deepName.etymologySubtitle ? '<p class="card-body-prose" style="margin:.35rem 0 0;font-size:.86rem">' + loc(D.deepName.etymologySubtitle) + '</p>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              D.deepName.etymology.map(function (et) {
+                return (
+                  '<div style="padding:.85rem 1rem;border-radius:10px;background:var(--bg-surface-alt);border:1px solid var(--border-hairline)">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap">' +
+                      '<strong style="font-family:var(--font-display);font-size:1.05rem;color:var(--ink-primary)">' + escapeHtml(et.word) + ' <span style="color:var(--accent-gold);font-weight:500">· ' + escapeHtml(et.hanViet) + '</span></strong>' +
+                      '<span class="tabular" style="font-size:.78rem;color:var(--ink-muted)">' + escapeHtml(et.rawRoot) + '</span>' +
+                    '</div>' +
+                    '<div class="tabular" style="font-size:.74rem;color:var(--accent-indigo);margin:.25rem 0 .45rem">' + escapeHtml(et.letters) + '</div>' +
+                    '<p style="font-size:.85rem;margin:0;line-height:1.58">' + escapeHtml(et[state.lang]) + '</p>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>'
+        : '') +
+
+      (D.deepName.nameVariants && D.deepName.nameVariants.length
+        ? '<div class="surface-card" style="margin-top:1.35rem">' +
+            '<div class="surface-card-header">' +
+              '<div>' +
+                '<h3 class="surface-card-title">' + (D.deepName.variantsHeading ? loc(D.deepName.variantsHeading) : t('Five-Signature Identity Comparator', 'Bảng Đối Chiếu 5 Phiên Bản Chữ Ký')) + '</h3>' +
+                (D.deepName.variantsSubtitle ? '<p class="card-body-prose" style="margin:.35rem 0 0;font-size:.86rem">' + loc(D.deepName.variantsSubtitle) + '</p>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="matrix-table-wrap">' +
+              '<table class="editorial-table">' +
+                '<thead><tr>' +
+                  '<th>' + t('Signature', 'Chữ Ký') + '</th>' +
+                  '<th>' + t('Context', 'Ngữ Cảnh') + '</th>' +
+                  '<th>' + t('Pyth Expr', 'SM Pyth') + '</th>' +
+                  '<th>' + t('Soul Urge', 'Linh Hồn') + '</th>' +
+                  '<th>' + t('Personality', 'Nhân Cách') + '</th>' +
+                  '<th>' + t('Chaldean', 'Chaldean') + '</th>' +
+                  '<th>' + t('Strategic Effect', 'Hiệu Ứng Ứng Dụng') + '</th>' +
+                '</tr></thead>' +
+                '<tbody>' +
+                  D.deepName.nameVariants.map(function (nv) {
+                    return (
+                      '<tr class="' + (nv.highlight ? 'is-resonance-row' : '') + '">' +
+                        '<td><strong>' + escapeHtml(nv.signature) + '</strong></td>' +
+                        '<td>' + escapeHtml(t(nv.roleEn, nv.roleVi)) + '</td>' +
+                        '<td class="tabular"><strong>' + escapeHtml(nv.pythExpr) + '</strong></td>' +
+                        '<td class="tabular">' + escapeHtml(nv.pythSu) + '</td>' +
+                        '<td class="tabular">' + escapeHtml(nv.pythPers) + '</td>' +
+                        '<td class="tabular"><strong>' + escapeHtml(nv.chaldean) + '</strong></td>' +
+                        '<td style="font-size:.84rem">' + escapeHtml(t(nv.effectEn, nv.effectVi)) + '</td>' +
+                      '</tr>'
+                    );
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            (D.deepName.variantsWarning ? '<div class="card-integration" style="margin-top:.85rem">' + loc(D.deepName.variantsWarning) + '</div>' : '') +
+          '</div>'
+        : '') +
+
       '<div class="grid-2" style="margin-top:1.35rem">' + subCardsHtml + '</div>';
   }
 
@@ -679,7 +744,79 @@
             '<div class="svg-frame">' + V.renderGridLoadGaugeSVG(state.lang) + '</div>' +
           '</div>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+
+      (D.grid.loShu
+        ? (function () {
+            var ls = D.grid.loShu;
+            var dirRows = ls.directions.map(function (dir) {
+              var badgeColor = dir.auspicious ? (dir.rank === 1 ? 'var(--accent-gold)' : 'var(--accent-jade)') : 'var(--ink-muted)';
+              var statusText = dir.auspicious
+                ? (dir.rank === 1 ? t('★ #1 Best', '★ #1 Tốt Nhất') : t('✓ Auspicious #' + dir.rank, '✓ Cát #' + dir.rank))
+                : t('· Minimize', '· Hạn Chế');
+              return (
+                '<tr class="' + (dir.rank === 1 ? 'is-resonance-row' : '') + '">' +
+                  '<td class="tabular"><strong>' + escapeHtml(dir.code) + '</strong> · ' + escapeHtml(t(dir.dirEn, dir.dirVi)) + '</td>' +
+                  '<td><strong>' + escapeHtml(dir.star) + '</strong> <span style="color:var(--ink-muted);font-size:.8rem">(' + escapeHtml(t(dir.starSubEn, dir.starSubVi)) + ')</span></td>' +
+                  '<td style="font-size:.84rem">' + escapeHtml(t(dir.useEn, dir.useVi)) + '</td>' +
+                  '<td class="tabular" style="font-weight:600;color:' + badgeColor + '">' + statusText + '</td>' +
+                '</tr>'
+              );
+            }).join('');
+
+            return (
+              '<div class="surface-card stack-md" style="margin-top:1.35rem">' +
+                '<div class="surface-card-header">' +
+                  '<div>' +
+                    '<h3 class="surface-card-title">' + loc(ls.heading) + '</h3>' +
+                    '<p class="card-body-prose" style="margin:.35rem 0 0;font-size:.86rem">' + loc(ls.subtitle) + '</p>' +
+                  '</div>' +
+                  formulaBtn(t('Lo Shu & Kua 1 Math', 'Kiểm Chứng Lo Shu & Kua 1'), 'chaldean-audit', 'jade') +
+                '</div>' +
+
+                '<div class="meta-line" style="flex-wrap:wrap">' +
+                  '<span><strong>' + loc(ls.mulankLabel) + '</strong></span><span class="meta-sep">·</span>' +
+                  '<span><strong>' + loc(ls.bhagyankLabel) + '</strong></span><span class="meta-sep">·</span>' +
+                  '<span style="color:var(--accent-jade)"><strong>' + loc(ls.kuaBadge) + '</strong></span><span class="meta-sep">·</span>' +
+                  '<span style="color:var(--accent-gold)"><strong>' + loc(ls.birthPillarLabel) + '</strong></span>' +
+                '</div>' +
+
+                '<div class="card-integration" style="margin:0">' + loc(ls.synergySummary) + '</div>' +
+
+                '<div class="grid-2">' +
+                  '<div class="stack-sm">' +
+                    '<div class="svg-frame">' + V.renderLoShuGridSVG(state.lang) + '</div>' +
+                    '<div class="meta-line" style="justify-content:center;font-size:.78rem">' +
+                      '<span style="color:var(--accent-jade)">✓ ' + loc(ls.completePlaneLabel) + '</span>' +
+                      '<span class="meta-sep">·</span>' +
+                      '<span style="color:var(--accent-terracotta)">○ ' + loc(ls.emptyPlaneLabel) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="stack-sm">' +
+                    '<div class="svg-frame">' + V.renderKuaCompassSVG(state.lang) + '</div>' +
+                    '<div class="meta-line" style="justify-content:center;font-size:.78rem">' +
+                      '<span class="tabular">' + escapeHtml(ls.kuaFormula) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="matrix-table-wrap">' +
+                  '<table class="editorial-table">' +
+                    '<thead><tr>' +
+                      '<th>' + t('Sector', 'Hướng') + '</th>' +
+                      '<th>' + t('Eight Mansions Star', 'Cung Bát Trạch') + '</th>' +
+                      '<th>' + t('Recommended Application', 'Ứng Dụng Không Gian') + '</th>' +
+                      '<th>' + t('Alignment', 'Đánh Giá') + '</th>' +
+                    '</tr></thead>' +
+                    '<tbody>' + dirRows + '</tbody>' +
+                  '</table>' +
+                '</div>' +
+
+                '<p class="card-body-prose" style="margin:0;font-size:.85rem">' + loc(ls.spatialNote) + '</p>' +
+              '</div>'
+            );
+          })()
+        : '');
   }
 
   /* -------------------- Section 5: Master Voltage Dial & Karmic Audit -------------------- */
@@ -913,6 +1050,7 @@
         '<div class="meta-line">' +
           '<span>' + U.overview.personalYear.en + ': ' + formulaBtn(trajRow.pyComp + ' / ' + trajRow.pyHoriz, 'forecast-cycles', 'gold') + '</span><span class="meta-sep">·</span>' +
           '<span>' + U.calendar.universalYear.en + ': <strong>' + trajRow.uy + '</strong></span>' +
+          (trajRow.ageDigit ? '<span class="meta-sep">·</span><span>Age Digit: <strong class="tabular">' + escapeHtml(trajRow.ageDigit) + '</strong>' + (trajRow.ageDigitFormula ? ' <span class="tabular" style="font-size:.76rem;color:var(--ink-muted)">(' + escapeHtml(trajRow.ageDigitFormula) + ')</span>' : '') + '</span>' : '') +
         '</div>' +
         '<div class="card-split-notes">' +
           '<div><span class="note-block-label note-light">' + U.calendar.strategicFocus.en + '</span><div class="note-block-text">' + trajRow.en.focus + '</div></div>' +
@@ -926,6 +1064,7 @@
         '<div class="meta-line">' +
           '<span>' + U.overview.personalYear.vi + ': ' + formulaBtn(trajRow.pyComp + ' / ' + trajRow.pyHoriz, 'forecast-cycles', 'gold') + '</span><span class="meta-sep">·</span>' +
           '<span>' + U.calendar.universalYear.vi + ': <strong>' + trajRow.uy + '</strong></span>' +
+          (trajRow.ageDigit ? '<span class="meta-sep">·</span><span>Chỉ số Tuổi: <strong class="tabular">' + escapeHtml(trajRow.ageDigit) + '</strong>' + (trajRow.ageDigitFormula ? ' <span class="tabular" style="font-size:.76rem;color:var(--ink-muted)">(' + escapeHtml(trajRow.ageDigitFormula) + ')</span>' : '') + '</span>' : '') +
         '</div>' +
         '<div class="card-split-notes">' +
           '<div><span class="note-block-label note-light">' + U.calendar.strategicFocus.vi + '</span><div class="note-block-text">' + trajRow.vi.focus + '</div></div>' +

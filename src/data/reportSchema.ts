@@ -329,6 +329,28 @@ export interface DeepNameSubCard {
   vi: { kicker: string; title: string; body: string };
 }
 
+export interface EtymologyItem {
+  word: string;
+  hanViet: string;
+  letters: string;
+  rawRoot: string;
+  en: string;
+  vi: string;
+}
+
+export interface NameVariantRow {
+  signature: string;
+  roleEn: string;
+  roleVi: string;
+  pythExpr: string;
+  pythSu: string;
+  pythPers: string;
+  chaldean: string;
+  effectEn: string;
+  effectVi: string;
+  highlight?: boolean;
+}
+
 export interface DeepNameSectionData {
   subtitle: LocalizedText;
   /** Label for Chaldean divergence filter button (e.g., "Chaldean Divergences (R·S·T)"). */
@@ -362,6 +384,13 @@ export interface DeepNameSectionData {
     literal: CulturalLensEntry;
     daily: CulturalLensEntry;
   };
+  etymologyHeading?: LocalizedText;
+  etymologySubtitle?: LocalizedText;
+  etymology?: EtymologyItem[];
+  variantsHeading?: LocalizedText;
+  variantsSubtitle?: LocalizedText;
+  variantsWarning?: LocalizedText;
+  nameVariants?: NameVariantRow[];
   subCards: DeepNameSubCard[];
 }
 
@@ -402,6 +431,42 @@ export interface GridLoadReliefMetric {
   toTone: AccentTone;
 }
 
+export interface LoShuCellItem {
+  cell: number;
+  display: string;
+  noteEn?: string;
+  noteVi?: string;
+}
+
+export interface KuaDirectionItem {
+  code: 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
+  dirEn: string;
+  dirVi: string;
+  star: string;
+  starSubEn: string;
+  starSubVi: string;
+  useEn: string;
+  useVi: string;
+  auspicious: boolean;
+  rank?: number;
+}
+
+export interface LoShuSectionData {
+  heading: LocalizedText;
+  subtitle: LocalizedText;
+  mulankLabel: LocalizedText;
+  bhagyankLabel: LocalizedText;
+  kuaBadge: LocalizedText;
+  kuaFormula: string;
+  birthPillarLabel: LocalizedText;
+  synergySummary: LocalizedText;
+  completePlaneLabel: LocalizedText;
+  emptyPlaneLabel: LocalizedText;
+  cells: Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, LoShuCellItem>;
+  directions: KuaDirectionItem[];
+  spatialNote: LocalizedText;
+}
+
 export interface GridSectionData {
   subtitle: LocalizedText;
   svgFooter: LocalizedText;
@@ -412,6 +477,7 @@ export interface GridSectionData {
   loadReliefMetrics: GridLoadReliefMetric[];
   cells: Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, GridCellData>;
   arrows: GridArrowData[];
+  loShu?: LoShuSectionData;
 }
 
 export interface MasterNumberGuidance {
@@ -556,6 +622,8 @@ export interface RollingYearRow {
   pyComp: string;
   pyHoriz: string;
   pyRoot: number;
+  ageDigit?: string;
+  ageDigitFormula?: string;
   essence: string;
   en: { theme: string; focus: string; watchOut: string };
   vi: { theme: string; focus: string; watchOut: string };
