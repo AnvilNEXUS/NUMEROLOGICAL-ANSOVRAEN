@@ -273,7 +273,11 @@
       var ext = 23;
       var ux = (dx / len) * ext;
       var uy = (dy / len) * ext;
-      var isUnlocked = ar.alwaysActive || layer === 'birth' || layer === 'daily';
+      var isUnlocked = ar.cells.every(function (digit) {
+        var c = cells[digit];
+        var add = layer === 'birth' ? c.birthAdded : (layer === 'daily' ? c.dailyAdded : 0);
+        return (c.natal + add) > 0;
+      });
       var strokeWidth = ar.alwaysActive ? '3.2' : (isUnlocked ? '3.6' : '1.5');
       var dash = isUnlocked ? '' : '4 5';
       var opacity = ar.alwaysActive ? '0.47' : (isUnlocked ? '0.68' : '0.24');

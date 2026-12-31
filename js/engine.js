@@ -149,8 +149,9 @@
     var s = getData().subject;
     var uy = getUniversalYear(year);
     var sunRaw = s.birthMonth + s.birthDay;
-    var compRaw = sunRaw + uy.root;
-    var horizRaw = sunRaw + uy.raw;
+    var sunRoot = reduceToRoot(sunRaw);
+    var compRaw = sunRoot + uy.root;
+    var horizRaw = sunRaw + (uy.isMaster ? uy.raw : uy.root);
     var comp = formatCompound(compRaw, true);
     var horiz = formatCompound(horizRaw, true);
     return {
@@ -159,8 +160,8 @@
       component: comp,
       horizontal: horiz,
       root: comp.root,
-      formulaComp: 'Sun(' + s.birthMonth + '+' + s.birthDay + '=' + sunRaw + ') + UY(' + uy.root + ') = ' + compRaw + ' → ' + comp.display,
-      formulaHoriz: s.birthMonth + ' + ' + s.birthDay + ' + ' + uy.raw + ' = ' + horizRaw + ' → ' + horiz.display
+      formulaComp: 'Sun(' + s.birthMonth + '+' + s.birthDay + '→' + sunRoot + ') + UY(' + uy.root + ') = ' + compRaw + (compRaw > 9 ? ' → ' + comp.display : ''),
+      formulaHoriz: s.birthMonth + ' + ' + s.birthDay + ' + ' + (uy.isMaster ? uy.raw : uy.root) + ' = ' + horizRaw + ' → ' + horiz.display
     };
   }
 

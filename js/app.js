@@ -32,7 +32,7 @@
     culturalLens: 'cultural',
     selectedTile: { name: 'birth', idx: 0 },
     planesTab: 'planes',
-    gridLayer: 'daily',
+    gridLayer: 'birth',
     selectedGridDigit: 1,
     selectedMaster: '',
     masterVoltage: 50,
@@ -629,7 +629,11 @@
     });
 
     var arrowsHtml = D.grid.arrows.map(function (ar) {
-      var active = ar.alwaysActive || state.gridLayer !== 'natal';
+      var active = ar.cells.every(function (digit) {
+        var c = D.grid.cells[digit];
+        var add = state.gridLayer === 'birth' ? c.birthAdded : (state.gridLayer === 'daily' ? c.dailyAdded : 0);
+        return (c.natal + add) > 0;
+      });
       return (
         '<div style="padding:.7rem .85rem;border-radius:8px;background:var(--bg-surface-alt);border:1px solid ' + (active ? 'var(--accent-jade)' : 'var(--border-hairline)') + '">' +
           '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:.5rem">' +
